@@ -1,0 +1,8 @@
+# Direcciones de la web antigua de pedagoia.com (se sirven sin cambiar la dirección)
+/articulos/        /articulos.html     200
+/articulos         /articulos.html     200
+/series/           /articulos          301
+/series            /articulos          301
+# Artículos y series sin .html (enlaces antiguos y compartidos)
+/articulos/:slug   /articulos/:slug.html   200
+/series/:slug      /series/:slug.html      200

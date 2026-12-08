@@ -502,11 +502,9 @@ section.sec{padding:96px 0}
 <p class="lz-sub">Para el alumnado, en papel o en Kindle. Cada ejemplar lleva los dos códigos QR: el del juego y el del material para el profesorado.</p>
 <div class="lz-buy">
 <article class="lz-card"><span class="lz-code">AMAZON</span><h3>En papel y en Kindle</h3><p>La edición completa de la colección Clásicos con Escape Rooms.</p>
-<div class="lz-actions" id="lzAmazon" hidden><a class="btn btn-primary" id="lzPapel" hidden target="_blank" rel="noopener">Comprar en papel</a><a class="btn btn-secondary" id="lzKindle" hidden target="_blank" rel="noopener">Comprar en Kindle</a></div>
-<p class="lz-note" id="lzAmazonNo">Búscalo en Amazon como «Lazarillo de Tormes · Clásicos con Escape Rooms».</p></article>
-<article class="lz-card" id="lzPdf" hidden><span class="lz-code">PDF</span><h3>El libro en PDF</h3><p>Descárgalo al momento para leerlo en el ordenador, la tableta o la pizarra digital. Para uso personal o de aula.</p>
-<p class="lz-price" id="lzPrecio"></p>
-<div class="lz-actions"><a class="btn btn-primary" id="lzComprar">Comprar el PDF</a></div>
+<div class="lz-actions" id="lzAmazon"><a class="btn btn-primary" id="lzPapel" href="https://www.amazon.es/dp/B0HV9PGJL5" target="_blank" rel="noopener">Comprar en papel (6,95 €)</a><a class="btn btn-secondary" id="lzKindle" href="https://www.amazon.es/dp/B0HTXC9P7B" target="_blank" rel="noopener">Comprar en Kindle (2,99 €)</a></div></article>
+<article class="lz-card" id="lzPdf"><span class="lz-code">PDF</span><h3>El libro en PDF</h3><p>Descárgalo al momento para leerlo en el ordenador, la tableta o la pizarra digital. Para uso personal o de aula.</p>
+<div class="lz-actions"><a class="btn btn-primary" id="lzComprar" href="https://buy.stripe.com/dRm3cw0l6fGc5E52tk9oc03">Comprar el PDF (2,99 €)</a></div>
 <p class="lz-note">Pago seguro con tarjeta. Recibirás también el enlace de descarga por correo.</p></article>
 </div></div></section>
 </main>
@@ -547,11 +545,10 @@ f.addEventListener('submit',function(e){
 });
 fetch(API+'?a=config').then(function(r){return r.json();}).then(function(c){
  if(!c||!c.ok)return;
- var any=false;
- if(c.amazonPapel){var p=document.getElementById('lzPapel');p.href=c.amazonPapel;p.hidden=false;any=true;}
- if(c.amazonKindle){var k=document.getElementById('lzKindle');k.href=c.amazonKindle;k.hidden=false;any=true;}
- if(any){document.getElementById('lzAmazon').hidden=false;document.getElementById('lzAmazonNo').hidden=true;}
- if(c.pdf&&c.pdf.enlace){document.getElementById('lzComprar').href=c.pdf.enlace;document.getElementById('lzPrecio').textContent=c.pdf.precio||'';document.getElementById('lzPdf').hidden=false;}
+ if(c.amazonPapel)document.getElementById('lzPapel').href=c.amazonPapel;
+ if(c.amazonKindle)document.getElementById('lzKindle').href=c.amazonKindle;
+ if(c.pdf&&c.pdf.enlace){document.getElementById('lzComprar').href=c.pdf.enlace;if(c.pdf.precio){document.getElementById('lzComprar').textContent='Comprar el PDF ('+c.pdf.precio+')';}}
+ else document.getElementById('lzPdf').hidden=true;
 }).catch(function(){});
 })();
 </script>

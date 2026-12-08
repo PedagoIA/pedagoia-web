@@ -452,9 +452,9 @@ fetch(API+'?a=descargas&t='+t).then(function(r){return r.json();}).then(function
  r.archivos.forEach(function(a){
   var zip=/zip/i.test(a.titulo);
   var el=document.createElement('div');el.className='lz-file'+(zip?' zip':'');
-  el.innerHTML='<span class="lz-ico">'+(zip?'ZIP':'PDF')+'</span><div><b></b><span></span></div><a class="btn btn-primary"></a>';
+  el.innerHTML='<span class="lz-ico">'+(zip?'ZIP':'PDF')+'</span><div><b></b><span class="lz-d"></span></div><a class="btn btn-primary"></a>';
   el.querySelector('b').textContent=a.titulo;
-  el.querySelector('div span').textContent=a.descripcion+(a.tamano?' · '+a.tamano:'');
+  el.querySelector('.lz-d').textContent=a.descripcion+(a.tamano?' · '+a.tamano:'');
   var b=el.querySelector('a');b.href=a.url;b.textContent=zip?'Descargar todo':'Descargar';b.rel='noopener';
   box.appendChild(el);
  });

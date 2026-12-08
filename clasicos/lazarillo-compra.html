@@ -334,7 +334,7 @@ section.sec{padding:96px 0}
 .home-series-grid>.home-series-card:first-child{grid-column:1/-1}
 
 .bh-label{font-weight:700;color:var(--navy);display:block;margin-bottom:8px}.bh-embed{min-height:56px}.bh-embed iframe{width:100%!important;max-width:100%!important;border:0}
-
+.book-card [hidden]{display:none!important}.book-card .lnk{display:inline-block;margin-left:10px;color:#42C7D6;font-weight:700}
 [hidden]{display:none!important}
 .lz-form p{color:#23314d}
 .lz-form p.lz-legal{color:#5D6B85}
@@ -437,6 +437,7 @@ section.sec{padding:96px 0}
 <div class="footer-bottom"><div>© 2026 PedagoIA. Un proyecto dirigido por J. Torres.</div><div style="display:flex;flex-wrap:wrap;gap:18px"><a href="https://www.linkedin.com/in/josetorres3/">LinkedIn</a><a href="../privacidad.html">Aviso legal y privacidad</a></div></div>
 </div></footer>
 <script>(function(){var b=document.querySelector('.menu-toggle'),n=document.querySelector('.navlinks');if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')});}})();</script>
+<script>(function(){fetch("https://script.google.com/macros/s/AKfycby5xO65eLKo3VO799IWKTT1qkT6U_6ILiF3wbQ129XwAj-mCMSVgV-ec-Ad4gra9q5z/exec?a=config").then(function(r){return r.json()}).then(function(c){var w=(c&&c.web)||{};if(w.aprender_amazon){var a=document.getElementById("apAmazon");a.href=w.aprender_amazon;a.hidden=false;document.getElementById("apNo").hidden=true;}}).catch(function(){});})();</script>
 <script>
 (function(){
 var API="https://script.google.com/macros/s/AKfycby5xO65eLKo3VO799IWKTT1qkT6U_6ILiF3wbQ129XwAj-mCMSVgV-ec-Ad4gra9q5z/exec";
@@ -449,18 +450,16 @@ function ready(tok){
 }
 function descargar(tok,b){
  b.disabled=true;var bar=document.getElementById('lzBar'),txt=document.getElementById('lzTxt');bar.hidden=false;
- var parts=[],total=1,name='libro.pdf';
- function next(i){
-  fetch(API+'?a=libro&t='+tok+'&p='+i).then(function(r){return r.json();}).then(function(r){
-   if(!r.ok){b.disabled=false;txt.textContent=r.error||'No se ha podido descargar.';return;}
-   total=r.partes;name=r.nombre;var bin=atob(r.datos),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);parts.push(u);
-   bar.firstChild.style.width=Math.round(100*(i+1)/total)+'%';txt.textContent='Descargando… '+Math.round(100*(i+1)/total)+' %';
-   if(i+1<total)return next(i+1);
-   var url=URL.createObjectURL(new Blob(parts,{type:'application/pdf'})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
-   txt.textContent='Listo. Si no se ha guardado solo, pulsa de nuevo el botón.';b.disabled=false;parts=[];
-  }).catch(function(){b.disabled=false;txt.textContent='Se ha cortado la conexión. Pulsa de nuevo el botón.';});
- }
- next(0);
+ txt.textContent='Preparando tu libro… puede tardar medio minuto.';
+ var got=0,total=1,name='libro.pdf',parts=[];
+ function pedir(i){return fetch(API+'?a=libro&t='+tok+'&p='+i).then(function(r){return r.json();}).then(function(r){
+  if(!r.ok)throw new Error(r.error||'No se ha podido descargar.');
+  total=r.partes;name=r.nombre;var bin=atob(r.datos),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);parts[i]=u;
+  got++;var pc=Math.round(100*got/total);bar.firstChild.style.width=pc+'%';txt.textContent='Descargando… '+pc+' %';return r;});}
+ pedir(0).then(function(r){var ps=[];for(var i=1;i<r.partes;i++)ps.push(pedir(i));return Promise.all(ps);}).then(function(){
+  var url=URL.createObjectURL(new Blob(parts,{type:'application/pdf'})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  txt.textContent='Listo. Si no se ha guardado solo, pulsa de nuevo el botón.';b.disabled=false;parts=[];
+ }).catch(function(e){b.disabled=false;txt.textContent=(e&&e.message)||'Se ha cortado la conexión. Pulsa de nuevo el botón.';});
 }
 if(/^[a-f0-9]{32}$/.test(t))return ready(t);
 if(!/^cs_(live|test)_[A-Za-z0-9]+$/.test(s))return msg('Este enlace no es válido. Si has comprado el libro, escríbenos a <a href="mailto:formacion@pedagoia.com">formacion@pedagoia.com</a>.');

@@ -338,6 +338,32 @@ section.sec{padding:96px 0}
 <link rel="canonical" href="https://pedagoia.com/libros">
 <meta property="og:url" content="https://pedagoia.com/libros">
 <meta property="og:image" content="https://pedagoia.com/assets/og-pedagoia.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:image:alt" content="PedagoIA · Inteligencia artificial en educación con criterio pedagógico"><meta property="og:type" content="website"><meta property="og:site_name" content="PedagoIA"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image">
+<style>
+.lib-on>.books-grid{display:none}
+.lib{margin-top:6px}
+.lib-cab{display:flex;justify-content:flex-end;gap:10px;margin:-64px 0 18px}
+.lib-flecha{width:50px;height:50px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.lib-flecha:hover{background:rgba(255,255,255,.12);border-color:#fff}.lib-flecha[disabled]{opacity:.35;cursor:default}
+.lib-estante{position:relative;border-radius:26px;background:radial-gradient(ellipse at 50% 0%,rgba(66,199,214,.18),transparent 60%),rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.lib-pista{display:flex;gap:30px;align-items:flex-end;padding:56px 40px 0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 40px;scrollbar-width:none}
+.lib-pista::-webkit-scrollbar{display:none}
+.lib-libro{flex:none;width:168px;border:0;padding:0;background:none;cursor:pointer;scroll-snap-align:start;transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.lib-libro img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px 10px 10px 4px;box-shadow:0 14px 24px rgba(0,0,0,.45);transition:box-shadow .45s}
+.lib-libro:hover{transform:translateY(-10px) rotate(-1deg)}
+.lib-libro[aria-pressed="true"]{transform:translateY(-28px) scale(1.06)}
+.lib-libro[aria-pressed="true"] img{box-shadow:0 0 0 4px var(--aqua),0 26px 40px rgba(0,0,0,.55)}
+.lib-libro:focus-visible{outline:3px solid var(--aqua);outline-offset:6px}
+.lib-balda{height:32px;margin-top:-6px;background:linear-gradient(180deg,#8B5E3C 0%,#6B4429 55%,#4E3020 100%);box-shadow:0 14px 24px rgba(0,0,0,.35);position:relative}
+.lib-pie{height:22px}
+.lib-ficha{display:grid;grid-template-columns:210px 1fr;gap:34px;align-items:start;margin-top:26px;padding:30px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(0,0,0,.22);color:#fff;animation:libIn .45s cubic-bezier(.2,.9,.3,1.1)}
+.lib-ficha img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px 12px 12px 4px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.lib-ficha h3{margin:8px 0 10px;font-size:clamp(1.5rem,2.4vw,2rem);color:#fff}
+.lib-ficha p{color:rgba(255,255,255,.78);margin:0 0 20px;max-width:680px}
+.lib-botones{display:flex;flex-wrap:wrap;gap:12px}
+@keyframes libIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.lib-cab{margin:0 0 14px;justify-content:flex-start}.lib-pista{gap:18px;padding:44px 22px 0;scroll-padding:0 22px}.lib-libro{width:128px}.lib-ficha{grid-template-columns:1fr;padding:22px}.lib-ficha img{width:170px}}
+@media(prefers-reduced-motion:reduce){.lib-libro,.lib-libro img,.lib-ficha{transition:none;animation:none}}
+</style>
 </head>
 <body>
 <header class="header"><div class="container nav">
@@ -370,5 +396,32 @@ section.sec{padding:96px 0}
 </div></footer>
 <script>(function(){var b=document.querySelector('.menu-toggle'),n=document.querySelector('.navlinks');if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')});}})();</script>
 <script>(function(){fetch("https://script.google.com/macros/s/AKfycby5xO65eLKo3VO799IWKTT1qkT6U_6ILiF3wbQ129XwAj-mCMSVgV-ec-Ad4gra9q5z/exec?a=config").then(function(r){return r.json()}).then(function(c){var w=(c&&c.web)||{};if(w.aprender_amazon){var a=document.getElementById("apAmazon");a.href=w.aprender_amazon;a.hidden=false;}}).catch(function(){});})();</script>
+<script>
+(function(){
+  var g=document.getElementById('clasicos'); if(!g) return;
+  var cards=[].slice.call(g.querySelectorAll('.books-grid .book-card')); if(!cards.length) return;
+  var demo={lazarillo:'lazarillo',rinconete:'rinconete',lucanor:'lucanor',cid:'cid',celestina:'celestina',isla:'isla-del-tesoro',vuelta:'vuelta-al-mundo',quijote:'quijote'};
+  var libros=cards.map(function(c){var a=c.querySelector('a.btn'),im=c.querySelector('img'),h=(a&&a.getAttribute('href'))||'',k=(h.match(/clasicos\/([a-z]+)\.html/)||[])[1];
+    return{titulo:(c.querySelector('h3')||{}).textContent||'',img:im?im.getAttribute('src'):'',alt:im?im.getAttribute('alt'):'',estado:(c.querySelector('.status')||{}).textContent||'',texto:(c.querySelector('p')||{}).textContent||'',href:h,demo:demo[k]?'https://clasicos.pedagoia.com/demo/'+demo[k]+'/':''};});
+  var svg=function(d){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';};
+  var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var w=document.createElement('div'); w.className='lib';
+  w.innerHTML='<div class="lib-cab"><button type="button" class="lib-flecha" data-d="-1" aria-label="Libros anteriores">'+svg('M15 5l-7 7 7 7')+'</button><button type="button" class="lib-flecha" data-d="1" aria-label="Más libros">'+svg('M9 5l7 7-7 7')+'</button></div>'+
+    '<div class="lib-estante"><div class="lib-pista" role="list">'+libros.map(function(b,i){return '<button type="button" class="lib-libro" role="listitem" data-i="'+i+'" aria-pressed="false" aria-label="Sacar '+esc(b.titulo)+'"><img src="'+esc(b.img)+'" alt="" loading="lazy"></button>';}).join('')+'</div><div class="lib-balda"></div><div class="lib-pie"></div></div>'+
+    '<div class="lib-ficha-hueco" aria-live="polite"></div>';
+  g.querySelector('.books-grid').after(w); g.classList.add('lib-on');
+  var pista=w.querySelector('.lib-pista'),hueco=w.querySelector('.lib-ficha-hueco');
+  function abrir(i){
+    [].forEach.call(pista.children,function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false');});
+    var b=libros[i];
+    hueco.innerHTML='<div class="lib-ficha"><img src="'+esc(b.img)+'" alt="'+esc(b.alt)+'"><div><span class="status">'+esc(b.estado)+'</span><h3>'+esc(b.titulo)+'</h3><p>'+esc(b.texto)+'</p><div class="lib-botones"><a class="btn btn-primary" href="'+esc(b.href)+'">Ver el libro y el material</a>'+(b.demo?'<a class="btn btn-secondary" href="'+b.demo+'" target="_blank" rel="noopener">Jugar la demo</a>':'')+'</div></div></div>';
+  }
+  pista.addEventListener('click',function(e){var b=e.target.closest('.lib-libro');if(b)abrir(+b.dataset.i);});
+  function flechas(){var f=w.querySelectorAll('.lib-flecha');f[0].disabled=pista.scrollLeft<=2;f[1].disabled=pista.scrollLeft+pista.clientWidth>=pista.scrollWidth-2;}
+  w.querySelector('.lib-cab').addEventListener('click',function(e){var f=e.target.closest('.lib-flecha');if(!f)return;pista.scrollBy({left:+f.dataset.d*Math.max(200,pista.clientWidth*0.8),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+  pista.addEventListener('scroll',flechas,{passive:true});window.addEventListener('resize',flechas);flechas();
+  abrir(0);
+})();
+</script>
 </body>
 </html>

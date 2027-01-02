@@ -116,6 +116,30 @@
     if (html != null) e.innerHTML = html;
     return e;
   }
+
+  /* El menú ocupa 228-256 px: las reglas de la página que dependen del ancho
+     de la ventana se adelantan esa misma cantidad, para que nada se desborde. */
+  function ajustarPuntosDeCorte() {
+    var tramos = [[768, 1099, 228], [1100, 100000, 256]];
+    Array.prototype.forEach.call(document.styleSheets, function (hoja) {
+      var reglas;
+      try { reglas = hoja.cssRules; } catch (e) { return; }
+      if (!reglas || (hoja.ownerNode && hoja.ownerNode.id === 'pmenu-css')) return;
+      var nuevas = [];
+      Array.prototype.forEach.call(reglas, function (r) {
+        if (!r.media || !r.cssRules) return;
+        var m = /^\(max-width:\s*(\d+(?:\.\d+)?)px\)$/.exec((r.conditionText || r.media.mediaText).trim());
+        if (!m) return;
+        var n = parseFloat(m[1]), dentro = '';
+        Array.prototype.forEach.call(r.cssRules, function (x) { dentro += x.cssText; });
+        tramos.forEach(function (tr) {
+          var hasta = Math.min(tr[1], n + tr[2]);
+          if (hasta >= tr[0] && n < tr[0] + 2000) nuevas.push('@media (min-width:' + tr[0] + 'px) and (max-width:' + hasta + 'px){' + dentro + '}');
+        });
+      });
+      nuevas.forEach(function (c) { try { hoja.insertRule(c, hoja.cssRules.length); } catch (e) {} });
+    });
+  }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
   function construir() {
@@ -193,6 +217,7 @@
         });
       }
     }
+    ajustarPuntosDeCorte();
     var velo = el('div', { 'class': 'pmenu-velo', 'aria-hidden': 'true' });
     document.body.insertBefore(velo, document.body.firstChild);
     document.body.insertBefore(aside, document.body.firstChild);
